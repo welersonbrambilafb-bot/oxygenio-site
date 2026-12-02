@@ -85,8 +85,6 @@ li + li { margin-top: .4em; }
 .tudo-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* o que falta decidir aparece à vista: a página não se publica sem resolver cada um (tests/test_site.py) */
-.a-confirmar { padding: 0 .4em; border-radius: 4px; background: var(--aviso-suave); color: var(--aviso); font-weight: 600; }
-.previa { margin: 0; padding: .5rem 1rem; background: var(--pagina-faixa); border-bottom: 1px solid var(--pagina-linha); font-size: .875rem; text-align: center; max-width: none; }
 
 /* --------------------------------------------------------------- botões e links de ação */
 .botao {
@@ -554,7 +552,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   html.js .pergunta__texto { visibility: visible; transition: none; }
   .pergunta__botao svg { display: none; }
   .cabecalho { position: static; box-shadow: none; }
-  .previa, .passos__tela, .pular { display: none; }
+  .passos__tela, .pular { display: none; }
   .passo .mini { display: block; margin-top: 1rem; }
   .passos__lista::before { transform: scaleY(1); animation: none; }
   .maquete__processando { display: none; }
