@@ -18,6 +18,15 @@
   --on-destaque: #172333;
   --sombra-suave: 0 1px 2px rgba(38, 45, 56, .04), 0 10px 30px rgba(38, 45, 56, .06);
   --sombra-botao: 0 6px 16px rgba(6, 181, 138, .28);
+  /* a faixa azul-marinho (16/12/2026): uma por página, a da conferência, e o convite final */
+  --marinho: #172333;
+  --marinho-texto: #ffffff;
+  --marinho-suave: #b9c8d8;     /* texto de apoio: 9:1 no marinho */
+  --marinho-link: #5fd4bd;      /* link: 9:1 no marinho */
+  --sombra-marinho: 0 24px 60px rgba(0, 0, 0, .35);
+  /* uma cor por produto (16/12/2026): a Emissão Nacional no petróleo, o DMS no azul */
+  --cor-emissao: #0b7383;
+  --cor-dms: #0775b4;
   --raio: 12px;                 /* um raio só na página inteira */
   --medida: 34rem;              /* uns 65 a 72 caracteres nesta fonte (o "0" dela é largo, o espaço é estreito) */
   --largura-pagina: 1120px;
@@ -37,16 +46,17 @@
   --mov-gesto: 900ms;           /* um gesto de cena, devagar o bastante para o olho acompanhar */
   --mov-espera: 200ms;          /* a cena espera o bloco assentar antes de começar */
   --mov-gesto-curva: cubic-bezier(.45, 0, .2, 1);  /* acelera e freia: o gesto se vê do começo ao fim */
+  --mov-contorno: 2400ms;       /* o contorno do logo se desenhando atrás da maquete do topo, uma vez */
 }
 
 /* a chave única (movimento.js, MOVIMENTO = false): tudo aparece parado e à vista, sem fade */
 html[data-movimento="desligado"] {
   --mov-entrada: 1ms; --mov-hover: 0ms; --mov-passo: 0ms; --mov-desloc: 0px; --mov-maquete: 1ms; --mov-pausa: 0ms; --mov-cena: 1ms; --mov-tela: 1ms;
-  --mov-esmaecer: 1ms; --mov-gesto: 1ms; --mov-espera: 0ms;
+  --mov-esmaecer: 1ms; --mov-gesto: 1ms; --mov-espera: 0ms; --mov-contorno: 1ms;
 }
 /* menos movimento: a versão suave (09/11/2026), nada se desloca; maquetes no estado final */
 @media (prefers-reduced-motion: reduce) {
-  :root { --mov-entrada: 1ms; --mov-hover: 0ms; --mov-passo: 0ms; --mov-desloc: 0px; --mov-maquete: 1ms; --mov-pausa: 0ms; --mov-cena: 1ms; --mov-tela: 1ms; }
+  :root { --mov-entrada: 1ms; --mov-hover: 0ms; --mov-passo: 0ms; --mov-desloc: 0px; --mov-maquete: 1ms; --mov-pausa: 0ms; --mov-cena: 1ms; --mov-tela: 1ms; --mov-contorno: 1ms; }
   html .cadeado__arco { transform: none; transition: none; }  /* ganha da regra do arco, mais abaixo */
 }
 /* no celular, mais leve: cascata mais curta e nada que dependa do mouse */
@@ -448,22 +458,6 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 
 /* --------------------------------------------------------------- o site com mais de uma página */
 .cabecalho__menu a[aria-current="page"] { color: var(--marca-texto); text-decoration: underline; text-decoration-thickness: 2px; }
-/* M-11: as duas pistas da página inicial, cada passo acendendo depois do texto */
-.pistas { margin: 0; animation: subir var(--mov-entrada) var(--mov-suave) 200ms both; }
-.pistas figcaption { margin-top: .75rem; color: var(--pagina-texto-suave); font-size: .875rem; }
-.pistas__janela { display: grid; gap: 1rem; padding: 1.25rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); box-shadow: var(--sombra-suave); font-size: clamp(.78rem, .6rem + .6vw, .9375rem); line-height: 1.35; }
-.pista { padding: 1em; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); }
-.pista__titulo { display: flex; align-items: center; gap: .5em; margin: 0 0 .7em; font-weight: 700; }
-.pista__titulo img { width: 1.6em; height: 1.6em; }
-.pista__passos { display: grid; gap: .5em; margin: 0; padding: 0; list-style: none; max-width: none; }
-.pista__passos li { display: flex; align-items: flex-start; gap: .6em; margin: 0; animation: acender var(--mov-entrada) var(--mov-suave) both; animation-delay: calc(var(--mov-entrada) * .7 + var(--i, 0) * var(--mov-passo) * 4); }
-.pista__passos li:nth-child(2) { --i: 1; }  .pista__passos li:nth-child(3) { --i: 2; }
-.pista:nth-child(2) .pista__passos li { animation-delay: calc(var(--mov-entrada) * .7 + (var(--i, 0) + 3) * var(--mov-passo) * 4); }  /* a segunda pista acende depois da primeira */
-.pista__numero { flex: none; display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--marca-texto); color: var(--pagina-superficie); font-size: .85em; font-weight: 700; }  /* 5,5:1 */
-.pista__selo { display: inline-flex; align-items: center; gap: .4em; justify-self: center; margin: 0; padding: .4em 1em; border-radius: 999px; background: var(--ok-suave); color: var(--ok); font-weight: 700; max-width: none; animation: acender var(--mov-entrada) var(--mov-suave) both; animation-delay: calc(var(--mov-entrada) * .7 + 7 * var(--mov-passo) * 4); }
-.pista__selo svg { width: 1.1em; height: 1.1em; }
-@keyframes acender { from { opacity: .25; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
-@media (min-width: 48rem) { .pistas__janela { grid-template-columns: 1fr 1fr; } .pista__selo { grid-column: 1 / -1; } }
 
 /* a página da empresa: um cartão por produto */
 .produtos { display: grid; gap: 1.25rem; }
@@ -526,7 +520,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 
 /* L11: nenhuma letra das maquetes abaixo de 12 px */
 .maquete__app small { font-size: max(.75rem, .7em); }
-.maquete__contexto, .maquete__cartao span, .pista__numero, .mini__campo span, .conferencia__cabeca, .conferencia__linha small { font-size: max(.75rem, .85em); }
+.maquete__contexto, .maquete__cartao span, .mini__campo span, .conferencia__cabeca, .conferencia__linha small { font-size: max(.75rem, .85em); }
 .maquete__copiada, .mini__chip { font-size: max(.75rem, .9em); }
 @media (max-width: 26rem) {  /* com a letra mínima, a 360 px os cartões e o selo descem em vez de cortar */
   .maquete__cartoes { grid-template-columns: 1fr 1fr; }  .maquete__cartoes > :nth-child(3) { grid-column: 1 / -1; }
@@ -539,9 +533,64 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   html { scroll-padding-top: 1rem; }
 }
 
+/* --------------------------------------------------------------- rodada visual de 16/12/2026 */
+/* o topo da inicial: a maquete do emissor num palco, com o contorno do logo se desenhando atrás, uma vez */
+.destaque { overflow-x: clip; }
+.palco { position: relative; isolation: isolate; }
+.palco::before, .faixa--marinho::before, .chamada::before, .equipe__foto::before {
+  content: ""; position: absolute; z-index: -1; aspect-ratio: 1; pointer-events: none;
+  background: url("imagens/contorno.svg") center / contain no-repeat;
+}
+.palco::before { width: 140%; left: 50%; top: 46%; translate: -42% -50%; opacity: .6; }
+@property --contorno-volta { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+@keyframes contorno-desenhar { from { --contorno-volta: 0deg; } }
+html.js .palco::before {
+  -webkit-mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
+  mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
+  animation: contorno-desenhar var(--mov-contorno) var(--mov-suave) var(--mov-pausa) both;
+}
+.destaque__plano { margin-top: 1.5rem; padding-left: 1.6rem; background: no-repeat left .3em / 1rem url("imagens/check.svg"); color: var(--pagina-texto-suave); font-size: .9375rem; animation: assentar var(--mov-entrada) var(--mov-suave) 400ms both; }
+.destaque__plano strong { color: var(--pagina-texto); }
+
+/* a faixa azul-marinho e o convite final: o fundo escuro, o texto claro e o contorno no canto */
+.faixa--marinho, .chamada { position: relative; isolation: isolate; overflow: hidden; border-top: 0; background: var(--marinho); color: var(--marinho-texto); }
+.faixa--marinho .apoio, .faixa--marinho .vitrine__texto p, .chamada .apoio { color: var(--marinho-suave); }
+.faixa--marinho a:not(.botao), .chamada a:not(.botao) { color: var(--marinho-link); }
+.faixa--marinho .sobretitulo { color: var(--marinho-link); }
+.faixa--marinho::before { width: 40rem; right: -12rem; top: 50%; translate: 0 -50%; opacity: .45; }
+.chamada::before { width: 30rem; right: -9rem; top: 50%; translate: 0 -50%; opacity: .35; }
+.vitrine { display: grid; gap: 2.5rem; align-items: center; }
+.vitrine__texto h2 { margin-bottom: 1.25rem; }
+.vitrine__texto p + p { margin-top: 1rem; }
+.vitrine__texto .link-seta { margin-top: 1.75rem; }
+.vitrine .conferencia__figura .mini { box-shadow: var(--sombra-marinho); color: var(--texto); }
+.vitrine .conferencia__figura figcaption { color: var(--marinho-suave); }
+@media (min-width: 60rem) { .vitrine { grid-template-columns: .9fr 1.1fr; gap: 4.5rem; } }
+
+/* os cartões dos produtos: cada um na sua cor, na borda de cima e no link */
+.produtos > :nth-child(1) { --cor-produto: var(--cor-emissao); }
+.produtos > :nth-child(2) { --cor-produto: var(--cor-dms); }
+.cartao-produto { border-top: 4px solid var(--cor-produto, var(--marca)); }
+.cartao-produto .link-seta { color: var(--cor-produto, var(--marca-texto)); }
+
+/* quem faz: o lugar da foto da equipe; enquanto ela não vem, o painel da marca */
+.equipe { display: grid; gap: 2rem; align-items: center; }
+.equipe__foto { position: relative; isolation: isolate; display: grid; place-items: center; gap: .75rem; margin: 0; aspect-ratio: 4 / 5; max-width: 22rem; border-radius: var(--raio); overflow: hidden; background: var(--marinho); color: var(--marinho-suave); font-size: .9375rem; text-align: center; }
+.equipe__foto::before { width: 150%; left: 50%; top: 55%; translate: -50% -50%; opacity: .5; }
+.equipe__foto > img:not(.equipe__marca) { width: 100%; height: 100%; object-fit: cover; }  /* a foto, quando vier */
+.equipe__marca { width: 5.5rem; height: 5.5rem; align-self: end; border-radius: 22px; }
+.equipe__foto figcaption { align-self: start; }
+.equipe h2 { margin-bottom: 1.25rem; }
+.equipe .link-seta { margin-top: 1.75rem; }
+@media (min-width: 48rem) { .equipe { grid-template-columns: minmax(0, 20rem) 1fr; gap: 4rem; } }
+@media (max-width: 47.99rem) {
+  .palco::before { opacity: .35; }
+  .faixa--marinho::before, .chamada::before { width: 22rem; right: -10rem; top: 0; translate: 0 -25%; }
+}
+
 /* --------------------------------------------------------------- impressão: tudo à vista, nada preso, nada repetido (U-04) */
 @media print {
-  .aparece, .passos__tela .mini, .fluxo > *, .conferencia__aviso, .pista__passos li, .pista__selo, .pistas, .fatos li { opacity: 1; transform: none; transition: none; animation: none; }
+  .aparece, .passos__tela .mini, .fluxo > *, .conferencia__aviso, .fatos li { opacity: 1; transform: none; transition: none; animation: none; }
   .recurso__icone svg *, html.js .recurso:not(.em-foco) .recurso__icone svg * { animation: none; stroke-dashoffset: 0; }
   html.js .aparece:not(.em-foco) .fatos li { border-color: var(--marca); }
   .cadeado__arco { transform: none; }  .cadeado__check { stroke-dashoffset: 0; }
@@ -559,4 +608,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   .maquete__emitida, .maquete__emitida path, .maquete__cartao, .maquete__nota, .maquete, .maquete__valor-novo, .maquete__conferencia path { opacity: 1; animation: none; stroke-dashoffset: 0; }
   .maquete__valor-antigo { display: none; }
   .botao, .botao.discreto { box-shadow: none; }
+  .faixa--marinho, .chamada { background: none; color: inherit; }
+  .faixa--marinho .apoio, .faixa--marinho .vitrine__texto p, .chamada .apoio, .faixa--marinho a:not(.botao), .chamada a:not(.botao) { color: inherit; }
+  .palco::before, .faixa--marinho::before, .chamada::before { content: none; }
 }
