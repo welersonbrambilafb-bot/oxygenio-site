@@ -587,6 +587,7 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
 /* os cartões dos produtos: cada um na sua cor, na borda de cima e no link */
 .produtos > :nth-child(1) { --cor-produto: var(--cor-emissao); }
 .produtos > :nth-child(2) { --cor-produto: var(--cor-dms); }
+.caminhos > .cartao-produto { --cor-produto: var(--marca); }
 .cartao-produto { border-top: 4px solid var(--cor-produto, var(--marca)); }
 .cartao-produto .link-seta { color: var(--cor-produto, var(--marca-texto)); }
 
