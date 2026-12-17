@@ -180,7 +180,7 @@ li + li { margin-top: .4em; }
 .maquete__copiar svg { width: 1.1em; height: 1.1em; }
 .maquete__selos { position: relative; min-width: 8em; min-height: 2em; margin-left: auto; }
 .maquete .selo { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: .4em; padding: .3em .8em; border-radius: 999px; font-weight: 600; white-space: nowrap; }
-.maquete .selo svg { width: 1.1em; height: 1.1em; }
+.maquete .selo svg { flex: none; width: 1.1em; height: 1.1em; }
 .maquete__processando { background: var(--superficie-2); color: var(--texto-suave); opacity: 0; animation: processando var(--mov-maquete) linear both; }
 .maquete__emitida { background: var(--ok-suave); color: var(--ok); animation: emitida var(--mov-maquete) var(--mov-suave) both; }
 .maquete__emitida path { stroke-dasharray: 20; stroke-dashoffset: 0; animation: tracar var(--mov-maquete) var(--mov-suave) both; }
@@ -330,7 +330,7 @@ html.js .aparece:not(.visivel) .fluxo__acao { opacity: 0; transform: scale(.96);
 .recurso__icone svg { width: 1.5rem; height: 1.5rem; }
 .recurso h3 { margin-bottom: .3rem; font-size: 1.0625rem; }
 .recurso p { font-size: .9375rem; color: var(--pagina-texto-suave); }
-/* M-06 (lote 8): o ícone se desenha uma vez quando o cartão entra na tela, um depois do outro; e de novo ao passar o mouse */
+/* M-06: o ícone se desenha ao entrar na tela, um por vez, e de novo ao passar o mouse */
 .recurso__icone svg * { stroke-dasharray: 200; }  /* maior que qualquer traço dos ícones */
 html.js .recurso:not(.em-foco) .recurso__icone svg * { stroke-dashoffset: 200; }
 html.js .recurso.em-foco .recurso__icone svg * { animation: redesenhar var(--mov-gesto) var(--mov-gesto-curva) both; animation-delay: calc(var(--mov-espera) + var(--i, 0) * var(--mov-gesto) * .15); }
@@ -355,7 +355,7 @@ html[data-movimento="desligado"] .recurso .recurso__icone svg * { animation: non
 /* segurança: o cadeado que fecha quando a seção entra na tela */
 .seguranca { display: grid; gap: 2rem; }
 .cadeado { width: 7rem; height: 7rem; color: var(--marca); }
-/* M-14 (lote 7): no Build, "Onde ele para e chama você" tem o sinal de parada, que se desenha uma vez ao entrar; sem tremor */
+/* M-14: o sinal de parada do DMS se desenha uma vez, sem tremor */
 .parada { width: 7rem; height: 7rem; color: var(--aviso); }
 /* lote 9: a cena começa com o bloco no meio da tela (.em-foco), espera ele assentar, e cada gesto leva --mov-gesto */
 .parada path { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset var(--mov-gesto) var(--mov-gesto-curva) var(--mov-espera); }
@@ -369,7 +369,7 @@ html[data-movimento="desligado"] .recurso .recurso__icone svg * { animation: non
 html:not(.js) .cadeado__arco { transform: none; }  html:not(.js) .cadeado__check { stroke-dashoffset: 0; }
 .fatos { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; max-width: none; }
 .fatos li { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--marca); transition: opacity var(--mov-esmaecer) var(--mov-suave), transform var(--mov-entrada) var(--mov-suave), border-color var(--mov-esmaecer); transition-delay: calc(var(--mov-espera) + var(--mov-gesto) * (1.45 + var(--i, 0) * .3)); }
-/* M-07 (lote 8): depois que o cadeado fecha, cada fato chega e a borda acende, um por vez; sem JavaScript, tudo à vista */
+/* M-07: fechado o cadeado, cada fato chega e acende, um por vez; sem script, tudo à vista */
 .fatos li:nth-child(2) { --i: 1; }  .fatos li:nth-child(3) { --i: 2; }  .fatos li:nth-child(4) { --i: 3; }
 /* L6: o texto dos fatos nunca espera; no meio da tela só a borda acende */
 html.js .aparece:not(.em-foco) .fatos li { border-color: var(--marca-suave); }
@@ -503,6 +503,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .maquete__progresso > :nth-child(2) { --i: 1; }  .maquete__progresso > :nth-child(3) { --i: 2; }  .maquete__progresso > :nth-child(4) { --i: 3; }
 .maquete__cartao { position: relative; }
 .maquete__cartao--atencao strong { color: var(--aviso); }
+.maquete__emitida--aviso { background: var(--aviso-suave); color: var(--aviso); }
 .maquete__cartao--atencao::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--aviso); border-radius: 10px; opacity: 0; animation: anel calc(var(--mov-entrada) * 1.2) var(--mov-suave) both; animation-delay: calc(var(--mov-maquete) * .85); }
 @keyframes desenhar-check { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
 @keyframes anel { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
@@ -583,7 +584,7 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
 /* os cartões dos produtos: cada um na sua cor, na borda de cima e no link */
 .produtos > :nth-child(1) { --cor-produto: var(--cor-emissao); }
 .produtos > :nth-child(2) { --cor-produto: var(--cor-dms); }
-.caminhos > .cartao-produto { --cor-produto: var(--marca); }
+.caminhos > .cartao-produto { --cor-produto: var(--marca-texto); }
 .caminhos { max-width: 56rem; margin-inline: auto; }
 .caminhos .recurso__icone { margin-bottom: 1rem; }
 .faixa__cabeca--centro { margin-inline: auto; text-align: center; }
@@ -610,7 +611,7 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
 
 /* como começar: três degraus numerados e o botão logo abaixo */
 .degraus { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: degrau; }
-.degrau { counter-increment: degrau; padding: 1.5rem; border-radius: var(--raio); background: var(--pagina-superficie); border: 1px solid var(--pagina-linha); }
+.degrau { counter-increment: degrau; margin: 0; padding: 1.5rem; border-radius: var(--raio); background: var(--pagina-superficie); border: 1px solid var(--pagina-linha); }
 .degrau::before { content: counter(degrau); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--marca-texto); color: var(--pagina-superficie); font-weight: 700; font-size: 1.125rem; }
 .degrau h3 { margin-bottom: .5rem; }
 .faixa--marinho .degrau { border-color: var(--marinho-borda); background: var(--marinho-cartao); }
