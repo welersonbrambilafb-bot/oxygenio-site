@@ -133,13 +133,13 @@ li + li { margin-top: .4em; }
 .cabecalho__acoes { display: flex; gap: .5rem; margin-left: auto; }
 .cabecalho__acoes .botao { padding-inline: .9rem; }
 @media (min-width: 30rem) { .cabecalho__acoes .botao { padding-inline: 1.5rem; } }
-/* abaixo de 1024 px, as três páginas ficam numa segunda linha do cabeçalho, sob a marca e os botões (U-01, lote 2);
-   o cabeçalho fixo fica uns 44 px mais alto, e as âncoras passam a parar abaixo dele */
+/* abaixo de 1024 px, o menu numa segunda linha do cabeçalho (U-01); no celular estreito, em duas (17/12/2026) */
 @media (max-width: 63.99rem) {
-  .cabecalho__menu { order: 3; flex-basis: 100%; gap: 1.25rem; margin-top: -.75rem; overflow-x: auto; white-space: nowrap; }
+  .cabecalho__menu { order: 3; flex-basis: 100%; flex-wrap: wrap; column-gap: 1.25rem; row-gap: 0; margin-top: -.75rem; white-space: nowrap; }
   .cabecalho__menu a { padding-block: .625rem; }  /* 44 px, contando a linha de 25 px */
   html { scroll-padding-top: 8.25rem; }
 }
+@media (max-width: 29.99rem) { html { scroll-padding-top: 10.5rem; } }
 @media (min-width: 60rem) and (max-width: 63.99rem) { .passos__tela { top: 8.75rem; } }
 
 /* --------------------------------------------------------------- aparecer ao entrar na tela */
@@ -232,10 +232,15 @@ html.js[data-movimento="ligado"] .maquete--emissor:not(.em-foco) :is(.maquete__c
 
 /* benefícios: um grande, três menores, tamanhos diferentes de propósito */
 .beneficios { display: grid; gap: 1.25rem; }
-.beneficio { padding: 1.75rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); }
+.beneficio { min-width: 0; padding: 1.75rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); overflow-wrap: break-word; }
 .beneficio h3 { margin-bottom: .6rem; }
 .beneficio--grande { display: grid; gap: 1.5rem; }
 .beneficio--grande h3 { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); }
+/* Para quem é (17/12/2026) */
+.beneficio ul { margin: 0; padding-left: 1.25rem; }
+.beneficio li + li { margin-top: .45rem; }
+.beneficio p + p { margin-top: .75rem; }
+.beneficios--fim { margin-top: 1.25rem; }
 .fluxo { display: grid; justify-items: start; gap: .4rem; align-self: center; font-size: .9375rem; }
 .fluxo__nota { padding: .6rem .9rem; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); line-height: 1.3; }
 .fluxo__nota span { display: block; color: var(--texto-suave); font-size: .8125rem; }
@@ -394,11 +399,17 @@ html.js .aparece:not(.em-foco) .fatos li { border-color: var(--marca-suave); }
 .plano li { padding-left: 1.5rem; background: no-repeat left .35em / 1rem url("imagens/check.svg"); }
 .plano__acao { margin-top: auto; }
 .planos__nota { margin-top: 1.5rem; color: var(--pagina-texto-suave); font-size: .9375rem; }
+.produtos__nota { margin-top: 1.5rem; max-width: 46rem; }
 /* L4 (12/11/2026): o que ter em mãos antes de começar, dentro de "Como funciona" */
 .antes { margin-top: 2.5rem; padding: 1.5rem 1.75rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); max-width: 46rem; }
 .antes h3 { margin-bottom: .75rem; }
 .antes ul { margin: 0; padding-left: 1.25rem; }
 .antes li + li { margin-top: .4rem; }
+.planos--tres .plano__para, .duvidas p + p { margin-top: .75rem; }
+.duvidas h2 { margin-bottom: 1rem; }
+.duvidas ul { margin: .75rem 0 1.25rem; }
+.duvidas__nota, .duvidas__assinatura { color: var(--pagina-texto-suave); font-size: .9375rem; }
+.duvidas .duvidas__assinatura { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--pagina-linha); }
 
 /* perguntas: altura animada, contida no item, e o ícone que gira */
 .perguntas { display: grid; gap: .5rem; max-width: 46rem; }
@@ -459,6 +470,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   .destaque__grade { grid-template-columns: 1.15fr .85fr; gap: 4rem; }
   .faixa, .chamada { padding-block: 6.5rem; }
   .recursos { grid-template-columns: repeat(3, 1fr); }
+  .planos--tres { grid-template-columns: repeat(3, 1fr); max-width: none; }
 }
 
 /* --------------------------------------------------------------- o site com mais de uma página */
