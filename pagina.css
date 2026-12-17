@@ -69,7 +69,7 @@ html[data-movimento="desligado"] {
   :root { --mov-passo: 40ms; --mov-desloc: 10px; }
 }
 
-/* --------------------------------------------------------------- base */
+/* base */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
 @media (prefers-reduced-motion: no-preference) { html:not([data-movimento="desligado"]) { scroll-behavior: smooth; } }
@@ -99,9 +99,7 @@ li + li { margin-top: .4em; }
 .junto { white-space: nowrap; }
 .tudo-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* o que falta decidir aparece à vista: a página não se publica sem resolver cada um (tests/test_site.py) */
-
-/* --------------------------------------------------------------- botões e links de ação */
+/* botões e links de ação */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px;
   padding: 6px 1.5rem; border: 1px solid var(--destaque); border-radius: var(--raio);
@@ -119,7 +117,7 @@ li + li { margin-top: .4em; }
 .link-seta:hover { text-decoration: underline; }
 .link-seta:hover::after { transform: translateX(3px); }
 
-/* --------------------------------------------------------------- marca e cabeçalho */
+/* marca e cabeçalho */
 .marca { display: inline-flex; align-items: center; gap: .6rem; color: var(--pagina-texto); text-decoration: none; }
 .marca img { display: block; width: 40px; height: 40px; }
 .marca__nome { display: flex; flex-direction: column; font-size: 1.125rem; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; }
@@ -142,14 +140,14 @@ li + li { margin-top: .4em; }
 @media (max-width: 29.99rem) { html { scroll-padding-top: 10.5rem; } }
 @media (min-width: 60rem) and (max-width: 63.99rem) { .passos__tela { top: 8.75rem; } }
 
-/* --------------------------------------------------------------- aparecer ao entrar na tela */
+/* aparecer ao entrar na tela */
 .aparece { opacity: 0; transform: translateY(var(--mov-desloc)); transition: opacity var(--mov-esmaecer) var(--mov-suave), transform var(--mov-entrada) var(--mov-suave); transition-delay: calc(var(--i, 0) * var(--mov-passo)); }
 .aparece.visivel, html:not(.js) .aparece { opacity: 1; transform: none; }
 [data-cascata] > :nth-child(2) { --i: 1; }  [data-cascata] > :nth-child(3) { --i: 2; }
 [data-cascata] > :nth-child(4) { --i: 3; }  [data-cascata] > :nth-child(5) { --i: 4; }
 [data-cascata] > :nth-child(6) { --i: 5; }  [data-cascata] > :nth-child(7) { --i: 6; }
 
-/* --------------------------------------------------------------- destaque */
+/* destaque */
 .destaque { padding-block: 3rem 3.5rem; }
 .destaque__grade { display: grid; gap: 2.5rem; align-items: center; }
 /* o texto do destaque é o primeiro conteúdo da página (e o LCP): nunca começa invisível, só sobe um pouco (U-03) */
@@ -224,7 +222,7 @@ html.js[data-movimento="ligado"] .maquete--emissor:not(.em-foco) :is(.maquete__c
 @keyframes emitida-cena { 0%, 90% { opacity: 0; transform: translateY(4px); } 94%, 100% { opacity: 1; transform: none; } }
 @keyframes tracar-cena { 0%, 93% { stroke-dashoffset: 20; } 100% { stroke-dashoffset: 0; } }
 
-/* --------------------------------------------------------------- faixas */
+/* faixas */
 .faixa { padding-block: 4rem; }
 .faixa--suave { background: var(--pagina-faixa); }
 .faixa__cabeca { margin-bottom: 2.5rem; }
@@ -452,7 +450,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .cabecalho { view-transition-name: cabecalho; }  /* M-15 (lote 8): Entrar e Contratar não piscam na troca de página */
 ::view-transition-group(cabecalho) { animation: none; }
 
-/* --------------------------------------------------------------- larguras */
+/* larguras */
 .destaque__grade > * { min-width: 0; }
 @media (max-width: 22.49rem) {  /* 320 px: cabe sem rolar de lado */
   .cabecalho__linha { gap: .75rem; }
@@ -479,7 +477,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   .planos--tres { grid-template-columns: repeat(3, 1fr); max-width: none; }
 }
 
-/* --------------------------------------------------------------- o site com mais de uma página */
+/* o site com mais de uma página */
 .cabecalho__menu a[aria-current="page"] { color: var(--marca-texto); text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* a página da empresa: um cartão por produto */
@@ -534,7 +532,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .legal__lista dd { margin: 0; }
 .versao { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--pagina-linha); color: var(--pagina-texto-suave); font-size: .9375rem; }
 
-/* --------------------------------------------------------------- 360 px: a marca não encosta no Entrar (U-02) */
+/* 360 px: a marca não encosta no Entrar (U-02) */
 @media (max-width: 26rem) {
   .cabecalho__linha { gap: .75rem; }
   .marca { gap: .4rem; }
@@ -555,7 +553,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
   html { scroll-padding-top: 1rem; }
 }
 
-/* --------------------------------------------------------------- rodada visual de 16/12/2026 */
+/* rodada visual de 16/12/2026 */
 /* o topo da inicial: a maquete do emissor sobre um brilho nas cores da marca; nenhum desenho atrás das telas */
 .destaque { overflow-x: clip; }
 .palco { position: relative; isolation: isolate; }
@@ -593,6 +591,10 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
 .produtos > :nth-child(1) { --cor-produto: var(--cor-emissao); }
 .produtos > :nth-child(2) { --cor-produto: var(--cor-dms); }
 .caminhos > .cartao-produto { --cor-produto: var(--marca); }
+.caminhos { max-width: 56rem; margin-inline: auto; }
+.caminhos .recurso__icone { margin-bottom: 1rem; }
+.faixa__cabeca--centro { margin-inline: auto; text-align: center; }
+.faixa__cabeca--centro .apoio { margin-inline: auto; }
 .cartao-produto { border-top: 4px solid var(--cor-produto, var(--marca)); }
 .cartao-produto .link-seta { color: var(--cor-produto, var(--marca-texto)); }
 
@@ -636,7 +638,7 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
   .barra-celular .botao { display: flex; justify-content: center; width: 100%; }
 }
 
-/* --------------------------------------------------------------- impressão: tudo à vista, nada preso, nada repetido (U-04) */
+/* impressão: tudo à vista, nada preso, nada repetido (U-04) */
 @media print {
   .aparece, .passos__tela .mini, .fluxo > *, .conferencia__aviso, .fatos li { opacity: 1; transform: none; transition: none; animation: none; }
   .recurso__icone svg *, html.js .recurso:not(.em-foco) .recurso__icone svg * { animation: none; stroke-dashoffset: 0; }
