@@ -1,7 +1,7 @@
-/* O que é só da página. Tokens e fontes vêm de estilos.css (gerado); cores no :root abaixo; ritmo nos --mov-*. */
+/* Só da página; tokens e fontes em estilos.css (gerado). */
 
 :root {
-  /* a página: tons quentes, texto grafite, a marca azul-esverdeada das logos e um tom só de botão */
+  /* a página: tons quentes, grafite e a marca */
   --pagina-fundo: #fbfaf7;
   --pagina-faixa: #f4f1ea;
   --pagina-superficie: #ffffff;
@@ -30,6 +30,8 @@
   /* uma cor por produto (16/12/2026): a Emissão Nacional no petróleo, o DMS no azul */
   --cor-emissao: #0b7383;
   --cor-dms: #0775b4;
+  --marca-suave-dms: #e6f1f8;
+  --fio: linear-gradient(90deg, var(--marca-texto), var(--cor-dms));
   --raio: 12px;                 /* um raio só na página inteira */
   --medida: 34rem;              /* uns 65 a 72 caracteres nesta fonte (o "0" dela é largo, o espaço é estreito) */
   --largura-pagina: 1120px;
@@ -41,10 +43,10 @@
   --mov-passo: 70ms;
   --mov-desloc: 14px;           /* quanto um bloco sobe ao aparecer */
   --mov-maquete: 3200ms;        /* a maquete do destaque, do painel vazio à nota emitida */
-  --mov-pausa: 160ms;           /* respiro entre duas coisas que acontecem em seguida (a tela que entra espera a que sai) */
+  --mov-pausa: 160ms;           /* respiro entre dois gestos seguidos */
   --mov-cena: 4800ms;           /* a cena do emissor: copiar, trocar o valor, conferir, emitir (menos de 5 s) */
-  --mov-tela: 450ms;            /* uma tela dos passos se preenchendo por dentro (cada uma termina em menos de 1 s) */
-  /* as cenas que contam algo (lote 9): o cadeado fechando, um traço se desenhando, os fatos chegando */
+  --mov-tela: 450ms;            /* a tela dos passos se preenche (menos de 1 s) */
+  /* as cenas (lote 9) */
   --mov-esmaecer: 560ms;        /* um bloco esmaecendo ao aparecer; fica mesmo com menos movimento */
   --mov-gesto: 900ms;           /* um gesto de cena, devagar o bastante para o olho acompanhar */
   --mov-espera: 200ms;          /* a cena espera o bloco assentar antes de começar */
@@ -52,12 +54,12 @@
   --mov-contorno: 2400ms;       /* o contorno do logo se desenhando atrás da maquete do topo, uma vez */
 }
 
-/* a chave única (movimento.js, MOVIMENTO = false): tudo aparece parado e à vista, sem fade */
+/* MOVIMENTO = false: tudo parado e à vista */
 html[data-movimento="desligado"] {
   --mov-entrada: 1ms; --mov-hover: 0ms; --mov-passo: 0ms; --mov-desloc: 0px; --mov-maquete: 1ms; --mov-pausa: 0ms; --mov-cena: 1ms; --mov-tela: 1ms;
   --mov-esmaecer: 1ms; --mov-gesto: 1ms; --mov-espera: 0ms; --mov-contorno: 1ms;
 }
-/* menos movimento: a versão suave (09/11/2026), nada se desloca; maquetes no estado final */
+/* menos movimento: nada se desloca (09/11/2026) */
 @media (prefers-reduced-motion: reduce) {
   :root { --mov-entrada: 1ms; --mov-hover: 0ms; --mov-passo: 0ms; --mov-desloc: 0px; --mov-maquete: 1ms; --mov-pausa: 0ms; --mov-cena: 1ms; --mov-tela: 1ms; --mov-contorno: 1ms; }
   html .cadeado__arco { transform: none; transition: none; }  /* ganha da regra do arco, mais abaixo */
@@ -71,7 +73,7 @@ html[data-movimento="desligado"] {
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
 @media (prefers-reduced-motion: no-preference) { html:not([data-movimento="desligado"]) { scroll-behavior: smooth; } }
-/* a Plus Jakarta Sans tem o espaço estreito (0,17 em): um pouco de espaço entre palavras devolve o respiro */
+/* a fonte tem o espaço estreito: mais respiro entre palavras */
 body {
   margin: 0; background: var(--pagina-fundo); color: var(--pagina-texto);
   font: 400 1.0625rem/1.65 var(--font-sans); word-spacing: .03em; -webkit-font-smoothing: antialiased;
@@ -136,7 +138,7 @@ li + li { margin-top: .4em; }
 .cabecalho__acoes { display: flex; gap: .5rem; margin-left: auto; }
 .cabecalho__acoes .botao { padding-inline: .9rem; }
 @media (min-width: 30rem) { .cabecalho__acoes .botao { padding-inline: 1.5rem; } }
-/* abaixo de 1024 px, o menu numa segunda linha do cabeçalho (U-01); no celular estreito, em duas (17/12/2026) */
+/* abaixo de 1024 px, o menu numa segunda linha (U-01) */
 @media (max-width: 63.99rem) {
   .cabecalho__menu { order: 3; flex-basis: 100%; flex-wrap: wrap; column-gap: 1.25rem; row-gap: 0; margin-top: -.75rem; white-space: nowrap; }
   .cabecalho__menu a { padding-block: .625rem; }  /* 44 px, contando a linha de 25 px */
@@ -163,7 +165,7 @@ li + li { margin-top: .4em; }
 @keyframes assentar { from { transform: translateY(var(--mov-desloc)); } }
 @keyframes subir { from { opacity: 0; transform: translateY(var(--mov-desloc)); } }
 
-/* a maquete do painel, com o mesmo CSS de tokens do app: nítida em qualquer largura, sem foto */
+/* a maquete do painel, com os tokens do app */
 .maquete { margin: 0; animation: subir var(--mov-entrada) var(--mov-suave) 200ms both; }
 .maquete figcaption { margin-top: .75rem; color: var(--pagina-texto-suave); font-size: .875rem; }
 .maquete__janela { display: flex; flex-direction: column; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--fundo); box-shadow: var(--sombra-suave); overflow: hidden; font-size: clamp(.78rem, .6rem + .6vw, .875rem); line-height: 1.35; }  /* nunca abaixo de 12,5 px (U-10) */
@@ -215,7 +217,7 @@ li + li { margin-top: .4em; }
 .maquete--emissor .maquete__processando { animation-name: processando-cena; animation-duration: var(--mov-cena); }
 .maquete--emissor .maquete__emitida { animation-name: emitida-cena; animation-duration: var(--mov-cena); }
 .maquete--emissor .maquete__emitida path { animation-name: tracar-cena; animation-duration: var(--mov-cena); }
-/* L6: no celular, a cena espera a maquete chegar ao meio da tela; a nº 34 já fica à vista */
+/* L6: a cena espera a maquete no meio da tela */
 html.js[data-movimento="ligado"] .maquete--emissor:not(.em-foco) :is(.maquete__copiar, .maquete__nota--nova, .maquete__valor-antigo,
   .maquete__valor-novo, .maquete__conferencia path, .maquete__processando, .maquete__emitida, .maquete__emitida path) { animation-play-state: paused; }
 @keyframes toque { 0%, 22% { transform: none; } 24% { transform: scale(.92); } 27%, 100% { transform: none; } }
@@ -258,7 +260,7 @@ html.js .aparece:not(.visivel) .fluxo__nota:last-child { transform: translateY(-
 html.js .aparece:not(.visivel) .fluxo__seta { transform: scaleY(0); }
 html.js .aparece:not(.visivel) .fluxo__acao { opacity: 0; transform: scale(.96); }
 
-/* como funciona: a linha que se desenha, os passos que acendem e a tela que troca */
+/* como funciona: linha, passos e tela */
 .passos { position: relative; display: grid; gap: 1.5rem; }
 .passos__lista { position: relative; display: grid; gap: 2rem; margin: 0; padding-left: 3.5rem; list-style: none; max-width: none; }
 .passos__lista::before { content: ""; position: absolute; left: 1.4375rem; top: 1.5rem; bottom: 1.5rem; width: 2px; border-radius: 1px; background: var(--marca); transform: scaleY(0); transform-origin: top; }
@@ -297,7 +299,7 @@ html.js .aparece:not(.visivel) .fluxo__acao { opacity: 0; transform: scale(.96);
   .passos__tela .mini { grid-area: 1 / 1; align-self: start; opacity: 0; transform: translateY(8px); transition: opacity calc(var(--mov-entrada) / 4) var(--mov-suave), transform var(--mov-entrada) var(--mov-suave); }  /* a que sai some rápido */
   .passos__tela .mini.ativa, html:not(.js) .passos__tela .mini:first-child { opacity: 1; transform: none; transition-duration: var(--mov-entrada); transition-delay: var(--mov-pausa); }  /* a que entra espera a que sai (U-07) */
   .passo .mini { display: none; }
-  /* M-03: a tela que entra se preenche por dentro a cada vez que o passo fica ativo */
+  /* M-03: a tela se preenche com o passo ativo */
   .passos__tela .mini.ativa .mini__campo b { animation: preencher var(--mov-tela) var(--mov-suave) both; animation-delay: calc(var(--mov-pausa) + var(--i, 0) * var(--mov-passo) * 1.5); }
   .passos__tela .mini.ativa .mini__linha.foco { animation: focar var(--mov-tela) var(--mov-suave) both; animation-delay: var(--mov-pausa); }
   .passos__tela .mini.ativa .mini__linha.foco .mini__botao { animation: toque-tela var(--mov-tela) var(--mov-suave) both; animation-delay: calc(var(--mov-pausa) + var(--mov-passo) * 2); }
@@ -337,7 +339,7 @@ html.js .aparece:not(.visivel) .fluxo__acao { opacity: 0; transform: scale(.96);
 .recurso__icone svg { width: 1.5rem; height: 1.5rem; }
 .recurso h3 { margin-bottom: .3rem; font-size: 1.0625rem; }
 .recurso p { font-size: .9375rem; color: var(--pagina-texto-suave); }
-/* M-06: o ícone se desenha ao entrar na tela, um por vez, e de novo ao passar o mouse */
+/* M-06: o ícone se desenha ao entrar e no hover */
 .recurso__icone svg * { stroke-dasharray: 200; }  /* maior que qualquer traço dos ícones */
 html.js .recurso:not(.em-foco) .recurso__icone svg * { stroke-dashoffset: 200; }
 html.js .recurso.em-foco .recurso__icone svg * { animation: redesenhar var(--mov-gesto) var(--mov-gesto-curva) both; animation-delay: calc(var(--mov-espera) + var(--i, 0) * var(--mov-gesto) * .15); }
@@ -376,11 +378,11 @@ html[data-movimento="desligado"] .recurso .recurso__icone svg * { animation: non
 html:not(.js) .cadeado__arco { transform: none; }  html:not(.js) .cadeado__check { stroke-dashoffset: 0; }
 .fatos { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; max-width: none; }
 .fatos li { margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--marca); transition: opacity var(--mov-esmaecer) var(--mov-suave), transform var(--mov-entrada) var(--mov-suave), border-color var(--mov-esmaecer); transition-delay: calc(var(--mov-espera) + var(--mov-gesto) * (1.45 + var(--i, 0) * .3)); }
-/* M-07: fechado o cadeado, cada fato chega e acende, um por vez; sem script, tudo à vista */
+/* M-07: os fatos acendem um por vez */
 .fatos li:nth-child(2) { --i: 1; }  .fatos li:nth-child(3) { --i: 2; }  .fatos li:nth-child(4) { --i: 3; }
 /* L6: o texto dos fatos nunca espera; no meio da tela só a borda acende */
 html.js .aparece:not(.em-foco) .fatos li { border-color: var(--marca-suave); }
-/* o estado de espera das cenas entra sem transição: nada se desfaz aos poucos ao carregar */
+/* a espera das cenas entra sem transição */
 .aparece:not(.em-foco) .cadeado__arco, .aparece:not(.em-foco) .cadeado__check, .aparece:not(.em-foco) .parada path,
 .aparece:not(.em-foco) .conferencia__aviso, html.js .aparece:not(.em-foco) .fatos li { transition: none; }
 .fatos strong { display: block; margin-bottom: .2rem; }
@@ -478,7 +480,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 }
 
 /* o site com mais de uma página */
-.cabecalho__menu a[aria-current="page"] { color: var(--marca-texto); text-decoration: underline; text-decoration-thickness: 2px; }
+.cabecalho__menu a[aria-current="page"] { color: var(--marca-texto); text-decoration: none; box-shadow: inset 0 -3px 0 var(--marca); }
 
 /* a página da empresa: um cartão por produto */
 .produtos { display: grid; gap: 1.25rem; }
@@ -503,7 +505,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 
 /* a página do Build: o progresso na maquete e a ficha solta no fim de uma seção */
 .maquete__progresso { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .6em; }
-/* M-13: as etiquetas do progresso chegam em fila; "Para conferir" ganha um anel único */
+/* M-13: as etiquetas do progresso em fila */
 .maquete__progresso .mini__chip { display: inline-flex; align-items: center; gap: .35em; opacity: 0; animation: chegar var(--mov-entrada) var(--mov-suave) both; animation-delay: calc(var(--mov-maquete) * .4 + var(--i, 0) * var(--mov-passo) * 3); }
 .maquete__progresso .mini__chip svg { width: 1em; height: 1em; }
 .maquete__progresso .mini__chip path { stroke-dasharray: 20; stroke-dashoffset: 20; animation: desenhar-check calc(var(--mov-entrada) * .6) var(--mov-suave) both; animation-delay: calc(var(--mov-maquete) * .4 + var(--mov-entrada) * .5 + var(--i, 0) * var(--mov-passo) * 3); }
@@ -516,7 +518,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 @keyframes anel { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.08); } }
 .ficha-solta { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--pagina-linha); }
 
-/* as páginas legais: uma coluna de leitura, seções numeradas, data e versão no fim */
+/* as páginas legais */
 .legal { max-width: 46rem; padding-block: 3rem 4rem; }
 .legal h1 { font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); }
 .legal__resumo { margin-top: 1.25rem; font-size: 1.125rem; color: var(--pagina-texto-suave); }
@@ -673,3 +675,9 @@ html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorn
   body { padding-bottom: 0; }
   html.js .chamada__marca { -webkit-mask: none; mask: none; }
 }
+/* lote 6: o degradê do O² e o azul do DMS */
+.faixa__cabeca::before { content: ""; display: block; width: 3rem; height: 4px; margin-bottom: 1rem; border-radius: 2px; background: var(--fio); }
+.faixa__cabeca--centro::before { margin-inline: auto; }
+.grifo { background: var(--fio); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .grifo { color: inherit; background: none; } }
+.pag-dms { --marca: var(--cor-dms); --marca-texto: var(--cor-dms); --marca-suave: var(--marca-suave-dms); }
