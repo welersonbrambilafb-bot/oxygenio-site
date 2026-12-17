@@ -179,10 +179,10 @@ li + li { margin-top: .4em; }
 .maquete__linha { display: flex; justify-content: space-between; gap: 1em; align-items: baseline; }
 .maquete__linha strong { font-weight: 600; }
 .maquete__valor { font-family: var(--font-mono); white-space: nowrap; }
-.maquete__estado { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .6em; margin-top: .6em; min-height: 2em; }
+.maquete__estado { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4em .6em; margin-top: .6em; min-height: 2em; }
 .maquete__copiar { display: inline-flex; align-items: center; gap: .4em; padding: .35em .8em; border: 1px solid var(--linha-forte); border-radius: 6px; background: var(--superficie); color: var(--texto); font-weight: 600; white-space: nowrap; }
 .maquete__copiar svg { width: 1.1em; height: 1.1em; }
-.maquete__selos { position: relative; min-width: 8em; min-height: 2em; }
+.maquete__selos { position: relative; min-width: 8em; min-height: 2em; margin-left: auto; }
 .maquete .selo { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: .4em; padding: .3em .8em; border-radius: 999px; font-weight: 600; white-space: nowrap; }
 .maquete .selo svg { width: 1.1em; height: 1.1em; }
 .maquete__processando { background: var(--superficie-2); color: var(--texto-suave); opacity: 0; animation: processando var(--mov-maquete) linear both; }
@@ -400,6 +400,12 @@ html.js .aparece:not(.em-foco) .fatos li { border-color: var(--marca-suave); }
 .plano__acao { margin-top: auto; }
 .planos__nota { margin-top: 1.5rem; color: var(--pagina-texto-suave); font-size: .9375rem; }
 .produtos__nota { margin-top: 1.5rem; max-width: 46rem; }
+/* a escolha no topo da inicial (17/12/2026) */
+.quem { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; }
+.quem__rotulo { margin-right: .25rem; font-weight: 600; }
+.quem a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--pagina-superficie); color: var(--pagina-texto); font-weight: 600; text-decoration: none; }
+.quem a::after { content: "→"; margin-left: .4rem; color: var(--marca-texto); }
+.quem a:hover { border-color: var(--marca); color: var(--marca-texto); }
 /* L4 (12/11/2026): o que ter em mãos antes de começar, dentro de "Como funciona" */
 .antes { margin-top: 2.5rem; padding: 1.5rem 1.75rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); max-width: 46rem; }
 .antes h3 { margin-bottom: .75rem; }
@@ -541,7 +547,6 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .maquete__copiada, .mini__chip { font-size: max(.75rem, .9em); }
 @media (max-width: 26rem) {  /* com a letra mínima, a 360 px os cartões e o selo descem em vez de cortar */
   .maquete__cartoes { grid-template-columns: 1fr 1fr; }  .maquete__cartoes > :nth-child(3) { grid-column: 1 / -1; }
-  .maquete__estado { flex-wrap: wrap; }  .maquete__selos { margin-left: auto; }
 }
 
 /* L7: em tela baixa (zoom alto, celular deitado) o cabeçalho rola junto */
