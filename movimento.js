@@ -108,4 +108,11 @@
     window.addEventListener("scroll", marcar, { passive: true });
     marcar();
   }
+
+  // 5. No celular, a barra do pé só aparece depois que o botão do topo sai da tela: o mesmo convite não aparece duas vezes.
+  var topo = document.querySelector(".destaque__acoes .botao"), barra = document.querySelector(".barra-celular");
+  if (topo && barra && temObservador) {
+    barra.classList.add("recolhida");
+    new IntersectionObserver(function (e) { barra.classList.toggle("recolhida", e[0].isIntersecting); }).observe(topo);
+  }
 })();
