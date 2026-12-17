@@ -44,6 +44,7 @@
       <a class="botao" href="https://wa.me/5544991160421?text=Ol%C3%A1%2C%20quero%20contratar%20a%20Oxyg%C3%AAnio%20Emiss%C3%A3o%20Nacional%20para%20a%20minha%20empresa.">Contratar<span class="tudo-oculto"> (abre o WhatsApp)</span></a>
     </div>
   </div>
+  <button type="button" class="cabecalho__mostrar">Mostrar menu</button>
 </header>
 
 <main id="principal">
@@ -60,15 +61,45 @@
       </p>
       <p class="destaque__plano">Para começar: o plano Inicial é <strong>gratuito</strong>, com 1 empresa e até 5 notas por mês.</p>
     </div>
-    <figure class="mini quem-emite" role="img" aria-label="Quadro de quem emite pelo Emissor: o MEI e a empresa do Simples Nacional, atendidos; as outras empresas, conforme a cidade; o CNPJ Técnico, em avaliação, conforme a cidade.">
-      <div class="mini__topo" aria-hidden="true"><img src="imagens/oxygenio_nfse_icon.svg" width="20" height="20" alt="">Quem emite pelo Emissor</div>
-      <div class="mini__corpo" aria-hidden="true">
-        <div class="mini__linha"><span>MEI</span><span class="mini__chip">Atendemos</span></div>
-        <div class="mini__linha"><span>Simples Nacional</span><span class="mini__chip">Atendemos</span></div>
-        <div class="mini__linha"><span>Outras empresas</span><span class="mini__chip mini__chip--arquivo">Conforme a cidade</span></div>
-        <div class="mini__linha"><span>CNPJ Técnico</span><span class="mini__chip mini__chip--arquivo">Em avaliação</span></div>
-      </div>
-    </figure>
+    <div class="palco">
+      <figure class="maquete maquete--emissor" role="img" aria-label="Maquete do Emissor de um MEI, com dados de exemplo: a nota nº 12 do mês passado é copiada com o botão Copiar nota, a nota nº 13 nasce preenchida com o tomador e o serviço, o valor é trocado, você confere e a nota passa de Processando para Emitida.">
+        <div class="maquete__janela" aria-hidden="true">
+          <div class="maquete__topo">
+            <img src="imagens/oxygenio_nfse_icon.svg" width="28" height="28" alt="">
+            <span class="maquete__app">Oxygênio <small>Emissão Nacional</small></span>
+            <span class="maquete__contexto">ESTUDIO EXEMPLO · MEI · outubro</span>
+          </div>
+          <div class="maquete__corpo">
+            <div class="maquete__cartoes">
+              <div class="maquete__cartao"><span>Tomadores</span><strong>3</strong></div>
+              <div class="maquete__cartao"><span>Notas no mês</span><strong>2</strong></div>
+              <div class="maquete__cartao"><span>Última emitida</span><strong>nº 12</strong></div>
+            </div>
+            <div class="maquete__nota maquete__nota--anterior">
+              <div class="maquete__linha"><strong>Nota nº 12 · Clínica Modelo Ltda</strong><span class="maquete__valor">800,00</span></div>
+              <div class="maquete__linha"><span>Setembro · Emitida</span><span class="maquete__copiar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Copiar nota</span></div>
+            </div>
+            <div class="maquete__nota maquete__nota--nova">
+              <div class="maquete__linha"><strong>Nota nº 13 · Clínica Modelo Ltda</strong><span class="maquete__valor maquete__valor--troca"><span class="maquete__valor-antigo">800,00</span><span class="maquete__valor-novo">950,00</span></span></div>
+              <div class="maquete__linha"><span>Criação de material gráfico · outubro</span></div>
+              <ul class="maquete__conferencia">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 7-8.5 8.5L5 11"/></svg>Tomador</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 7-8.5 8.5L5 11"/></svg>Serviço</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 7-8.5 8.5L5 11"/></svg>Valor</li>
+              </ul>
+              <div class="maquete__estado">
+                <span class="maquete__copiada">Copiada da nº 12</span>
+                <span class="maquete__selos">
+                  <span class="selo maquete__processando">Processando</span>
+                  <span class="selo maquete__emitida"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 7-8.5 8.5L5 11"/></svg>Emitida</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Maquete com dados de exemplo.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -161,7 +192,48 @@
   </div>
 </section>
 
-<section id="pessoa-fisica" class="faixa" aria-labelledby="t-pessoa-fisica">
+<section id="comecar" class="faixa faixa--marinho" aria-labelledby="t-comecar">
+  <div class="largura">
+    <div class="faixa__cabeca">
+      <h2 id="t-comecar">Como começar</h2>
+      <p class="apoio">O cadastro é o mesmo dos escritórios de contabilidade.</p>
+    </div>
+    <ol class="degraus" data-cascata>
+      <li class="degrau aparece"><h3>Chame no WhatsApp</h3><p>Diga se é MEI, empresa ou autônomo, e a sua cidade.</p></li>
+      <li class="degrau aparece"><h3>A equipe manda o convite</h3><p>Pelo plano Inicial, gratuito: a sua empresa e até 5 notas por mês.</p></li>
+      <li class="degrau aparece"><h3>Você confere e emite</h3><p>Cadastre a empresa com o CNPJ e a senha do Portal Nacional, o serviço e o tomador. A primeira nota sai com a conferência antes de emitir.</p></li>
+    </ol>
+    <p class="degraus__acao">
+      <a class="botao" href="https://wa.me/5544991160421?text=Ol%C3%A1%2C%20quero%20come%C3%A7ar%20pelo%20plano%20Inicial%20da%20Oxyg%C3%AAnio%20Emiss%C3%A3o%20Nacional%20com%20a%20minha%20empresa.">Começar agora<span class="tudo-oculto"> (abre o WhatsApp)</span></a>
+      <a class="link-seta" href="#planos">Ver o plano</a>
+    </p>
+  </div>
+</section>
+
+<section id="planos" class="faixa" aria-labelledby="t-planos">
+  <div class="largura">
+    <div class="faixa__cabeca">
+      <h2 id="t-planos">Plano para a sua empresa</h2>
+      <p class="apoio">Comece pelo plano gratuito. Se precisar de mais notas, fale com a equipe.</p>
+    </div>
+    <div class="planos" data-cascata>
+      <article class="plano plano--escolhido aparece">
+        <span class="plano__etiqueta">Para a sua empresa</span>
+        <h3>Inicial</h3>
+        <p class="plano__para">Para o MEI e a empresa que emitem a própria nota.</p>
+        <ul>
+          <li>1 empresa</li>
+          <li>Até 5 notas por mês</li>
+          <li>Gratuito</li>
+        </ul>
+        <p class="plano__acao"><a class="link-seta" href="https://wa.me/5544991160421?text=Ol%C3%A1%2C%20quero%20come%C3%A7ar%20pelo%20plano%20Inicial%20da%20Oxyg%C3%AAnio%20Emiss%C3%A3o%20Nacional%20com%20a%20minha%20empresa.">Pedir acesso<span class="tudo-oculto"> (abre o WhatsApp)</span></a></p>
+      </article>
+    </div>
+    <p class="planos__nota">Emite mais de 5 notas por mês? O plano é combinado com a equipe pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section id="pessoa-fisica" class="faixa faixa--suave" aria-labelledby="t-pessoa-fisica">
   <div class="largura">
     <div class="faixa__cabeca">
       <h2 id="t-pessoa-fisica">CNPJ da Pessoa Física, o chamado “CNPJ técnico”</h2>
@@ -233,48 +305,7 @@
   </div>
 </section>
 
-<section id="comecar" class="faixa faixa--marinho" aria-labelledby="t-comecar">
-  <div class="largura">
-    <div class="faixa__cabeca">
-      <h2 id="t-comecar">Como começar</h2>
-      <p class="apoio">O cadastro é o mesmo dos escritórios de contabilidade.</p>
-    </div>
-    <ol class="degraus" data-cascata>
-      <li class="degrau aparece"><h3>Chame no WhatsApp</h3><p>Diga se é MEI, empresa ou autônomo, e a sua cidade.</p></li>
-      <li class="degrau aparece"><h3>A equipe manda o convite</h3><p>Pelo plano Inicial, gratuito: a sua empresa e até 5 notas por mês.</p></li>
-      <li class="degrau aparece"><h3>Você confere e emite</h3><p>Cadastre a empresa com o CNPJ e a senha do Portal Nacional, o serviço e o tomador. A primeira nota sai com a conferência antes de emitir.</p></li>
-    </ol>
-    <p class="degraus__acao">
-      <a class="botao" href="https://wa.me/5544991160421?text=Ol%C3%A1%2C%20quero%20come%C3%A7ar%20pelo%20plano%20Inicial%20da%20Oxyg%C3%AAnio%20Emiss%C3%A3o%20Nacional%20com%20a%20minha%20empresa.">Começar agora<span class="tudo-oculto"> (abre o WhatsApp)</span></a>
-      <a class="link-seta" href="#planos">Ver o plano</a>
-    </p>
-  </div>
-</section>
-
-<section id="planos" class="faixa" aria-labelledby="t-planos">
-  <div class="largura">
-    <div class="faixa__cabeca">
-      <h2 id="t-planos">Plano para a sua empresa</h2>
-      <p class="apoio">Comece pelo plano gratuito. Se precisar de mais notas, fale com a equipe.</p>
-    </div>
-    <div class="planos" data-cascata>
-      <article class="plano plano--escolhido aparece">
-        <span class="plano__etiqueta">Para a sua empresa</span>
-        <h3>Inicial</h3>
-        <p class="plano__para">Para o MEI e a empresa que emitem a própria nota.</p>
-        <ul>
-          <li>1 empresa</li>
-          <li>Até 5 notas por mês</li>
-          <li>Gratuito</li>
-        </ul>
-        <p class="plano__acao"><a class="link-seta" href="https://wa.me/5544991160421?text=Ol%C3%A1%2C%20quero%20come%C3%A7ar%20pelo%20plano%20Inicial%20da%20Oxyg%C3%AAnio%20Emiss%C3%A3o%20Nacional%20com%20a%20minha%20empresa.">Pedir acesso<span class="tudo-oculto"> (abre o WhatsApp)</span></a></p>
-      </article>
-    </div>
-    <p class="planos__nota">Emite mais de 5 notas por mês? O plano é combinado com a equipe pelo WhatsApp.</p>
-  </div>
-</section>
-
-<section id="perguntas" class="faixa faixa--suave" aria-labelledby="t-perguntas">
+<section id="perguntas" class="faixa" aria-labelledby="t-perguntas">
   <div class="largura">
     <div class="faixa__cabeca">
       <h2 id="t-perguntas">Perguntas de quem emite a própria nota</h2>
@@ -320,7 +351,7 @@
   </div>
 </section>
 
-<section id="duvidas" class="faixa" aria-labelledby="t-duvidas">
+<section id="duvidas" class="faixa faixa--suave" aria-labelledby="t-duvidas">
   <div class="largura">
     <div class="antes duvidas aparece">
       <h2 id="t-duvidas">Ficou com dúvida?</h2>

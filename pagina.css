@@ -42,7 +42,7 @@
   --mov-desloc: 14px;           /* quanto um bloco sobe ao aparecer */
   --mov-maquete: 3200ms;        /* a maquete do destaque, do painel vazio à nota emitida */
   --mov-pausa: 160ms;           /* respiro entre duas coisas que acontecem em seguida (a tela que entra espera a que sai) */
-  --mov-cena: 4800ms;           /* a cena da maquete do emissor: copiar, trocar o valor, conferir, emitir (abaixo de 5 s, sem botão de pausa) */
+  --mov-cena: 4800ms;           /* a cena do emissor: copiar, trocar o valor, conferir, emitir (menos de 5 s) */
   --mov-tela: 450ms;            /* uma tela dos passos se preenchendo por dentro (cada uma termina em menos de 1 s) */
   /* as cenas que contam algo (lote 9): o cadeado fechando, um traço se desenhando, os fatos chegando */
   --mov-esmaecer: 560ms;        /* um bloco esmaecendo ao aparecer; fica mesmo com menos movimento */
@@ -122,6 +122,13 @@ li + li { margin-top: .4em; }
 .marca__sub { color: var(--pagina-texto-suave); font-size: .8125rem; font-weight: 500; letter-spacing: .01em; }
 .cabecalho { position: sticky; top: 0; z-index: 10; background: var(--pagina-fundo); border-bottom: 1px solid transparent; transition: border-color var(--mov-hover), box-shadow var(--mov-hover); }
 .cabecalho.rolou { border-color: var(--pagina-linha); box-shadow: var(--sombra-suave); }
+.cabecalho__mostrar { display: none; }
+/* celular: some ao descer, volta ao subir ou pelo "Mostrar menu" (movimento.js, 4) */
+@media (max-width: 47.99rem) and (min-height: 32.01rem) {
+  html.js .cabecalho { transition: transform var(--mov-entrada) var(--mov-suave), border-color var(--mov-hover), box-shadow var(--mov-hover); }
+  html.js .cabecalho.recolhido:not(:focus-within) { transform: translateY(-100%); box-shadow: none; }
+  html.js .recolhido .cabecalho__mostrar { display: block; position: absolute; top: 100%; right: 1rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--pagina-linha); border-top: 0; border-radius: 0 0 var(--raio) var(--raio); background: var(--pagina-superficie); box-shadow: var(--sombra-suave); color: var(--pagina-texto); font: inherit; font-weight: 600; }
+}
 .cabecalho__linha { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; min-height: 4.5rem; padding-block: .5rem; }
 .cabecalho__menu { display: flex; gap: 1.5rem; font-size: .9375rem; font-weight: 500; }
 .cabecalho__menu a { padding-block: .7rem; color: var(--pagina-texto); text-decoration: none; }  /* 44 px de toque */
@@ -148,7 +155,7 @@ li + li { margin-top: .4em; }
 /* destaque */
 .destaque { padding-block: 3rem 3.5rem; }
 .destaque__grade { display: grid; gap: 2.5rem; align-items: center; }
-/* o texto do destaque é o primeiro conteúdo da página (e o LCP): nunca começa invisível, só sobe um pouco (U-03) */
+/* o texto do destaque (o LCP) nunca começa invisível (U-03) */
 .destaque h1 > span { display: block; animation: assentar var(--mov-entrada) var(--mov-suave) both; }
 .destaque h1 > span:nth-child(2) { animation-delay: 120ms; }
 .destaque__frase { margin: 1.5rem 0 2rem; font-size: 1.125rem; animation: assentar var(--mov-entrada) var(--mov-suave) 240ms both; }
@@ -188,7 +195,7 @@ li + li { margin-top: .4em; }
 @keyframes emitida { 0%, 78% { opacity: 0; transform: translateY(4px); } 86%, 100% { opacity: 1; transform: none; } }
 @keyframes tracar { 0%, 84% { stroke-dashoffset: 20; } 100% { stroke-dashoffset: 0; } }
 
-/* a cena do emissor (M-01): tudo em função de --mov-cena (4,8 s); com menos movimento, abre no estado final */
+/* M-01: tudo em função de --mov-cena; com menos movimento, abre no estado final */
 .maquete--emissor .maquete__cartao { animation-delay: calc(var(--mov-cena) * .06 + var(--i, 0) * var(--mov-passo) * 1.5); }
 .maquete--emissor .maquete__nota--anterior { animation-delay: calc(var(--mov-cena) * .15); }
 .maquete--emissor .maquete__nota--anterior .maquete__linha { flex-wrap: wrap; align-items: center; }  /* a 360 px, o botão desce inteiro para a linha de baixo */
@@ -357,7 +364,7 @@ html[data-movimento="desligado"] .recurso .recurso__icone svg * { animation: non
 .cadeado { width: 7rem; height: 7rem; color: var(--marca); }
 /* M-14: o sinal de parada do DMS se desenha uma vez, sem tremor */
 .parada { width: 7rem; height: 7rem; color: var(--aviso); }
-/* lote 9: a cena começa com o bloco no meio da tela (.em-foco), espera ele assentar, e cada gesto leva --mov-gesto */
+/* lote 9: a cena começa no .em-foco, e cada gesto leva --mov-gesto */
 .parada path { stroke-dasharray: 80; stroke-dashoffset: 80; transition: stroke-dashoffset var(--mov-gesto) var(--mov-gesto-curva) var(--mov-espera); }
 .parada path:nth-child(2) { transition-delay: calc(var(--mov-espera) + var(--mov-gesto) * .8); }  .parada path:nth-child(3) { transition-delay: calc(var(--mov-espera) + var(--mov-gesto) * 1.05); }
 .em-foco .parada path, html:not(.js) .parada path { stroke-dashoffset: 0; }
@@ -482,7 +489,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .cartao-produto ul { margin-bottom: 1.5rem; padding: 0; list-style: none; }
 .cartao-produto li { padding-left: 1.5rem; background: no-repeat left .35em / 1rem url("imagens/check.svg"); }
 .cartao-produto__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: auto; }
-/* M-12 (lote 6): o cartão inteiro é o caminho para a página do produto (um link só por cartão, esticado pelo ::before) */
+/* M-12: o cartão inteiro é o link (esticado pelo ::before) */
 .cartao-produto { position: relative; }
 .cartao-produto.visivel { transition: transform var(--mov-hover) var(--mov-suave), box-shadow var(--mov-hover) var(--mov-suave); }
 .cartao-produto .link-seta::before { content: ""; position: absolute; inset: 0; border-radius: var(--raio); }
@@ -548,7 +555,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 }
 
 /* rodada visual de 16/12/2026 */
-/* o topo da inicial: a maquete do emissor sobre um brilho nas cores da marca; nenhum desenho atrás das telas */
+/* o topo: a maquete sobre um brilho nas cores da marca */
 .destaque { overflow-x: clip; }
 .palco { position: relative; isolation: isolate; }
 .palco::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side at 35% 40%, var(--brilho-verde), transparent), radial-gradient(closest-side at 70% 65%, var(--brilho-azul), transparent); }
@@ -568,7 +575,7 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 .vitrine .conferencia__figura figcaption { color: var(--marinho-suave); }
 @media (min-width: 60rem) { .vitrine { grid-template-columns: .9fr 1.1fr; gap: 4.5rem; } }
 
-/* o contorno do O², inteiro, no convite final de cada página: se desenha uma vez, quando chega perto do meio da tela */
+/* o contorno do O² no convite final: se desenha uma vez, perto do meio da tela */
 .chamada__grade { display: grid; gap: 2.5rem; align-items: center; }
 .chamada__marca { width: min(15rem, 60vw); aspect-ratio: 1; background: url("imagens/contorno.svg") center / contain no-repeat; }
 @property --contorno-volta { syntax: "<angle>"; inherits: false; initial-value: 360deg; }

@@ -1,9 +1,5 @@
-/* O movimento da apresentação: blocos que aparecem ao entrar na tela (uma vez), os passos que acendem e trocam a
-   tela ao lado, as perguntas que abrem com altura animada e o cabeçalho que ganha sombra ao rolar.
-   Sem biblioteca: só IntersectionObserver e classes; o CSS (pagina.css, tokens --mov-*) faz o resto.
-   MOVIMENTO = false desliga tudo de uma vez, para comparar o desempenho. A preferência do sistema por menos
-   movimento (comum no Windows do escritório em "melhor desempenho") deixa a versão suave: os blocos esmaecem e os
-   traços se desenham, sem nada se deslocar (decisão do dono, 09/11/2026). Sem JavaScript, a página aparece inteira, parada. */
+/* O movimento das páginas: aparecer, cenas, passos, perguntas, cabeçalho e barra. MOVIMENTO = false desliga tudo;
+   com menos movimento no sistema, a versão suave (decisão de 09/11/2026); sem script, tudo à vista e parado. */
 (function () {
   "use strict";
   var MOVIMENTO = true;  // a chave única
@@ -15,7 +11,7 @@
   var semMovimento = html.getAttribute("data-movimento") === "desligado";
   var temObservador = "IntersectionObserver" in window;
 
-  // 1. Aparecer ao entrar na tela, uma vez. O que já está na tela antes do script aparece na hora, sem piscar.
+  // 1. Aparecer ao entrar na tela, uma vez; o que já está na tela aparece na hora.
   var aparecem = Array.prototype.slice.call(document.querySelectorAll(".aparece"));
   var alturaDaTela = window.innerHeight || html.clientHeight;
   aparecem.forEach(function (elemento) {
@@ -28,14 +24,11 @@
       entradas.forEach(function (entrada) {
         if (entrada.isIntersecting) { entrada.target.classList.add("visivel"); observador.unobserve(entrada.target); }
       });
-    }, { rootMargin: "0px 0px -12% 0px" });  // o topo do bloco passou de 88% da tela: aparece, mesmo num bloco alto
+    }, { rootMargin: "0px 0px -12% 0px" });
     aparecem.forEach(function (elemento) { if (!elemento.classList.contains("visivel")) { observador.observe(elemento); } });
   }
 
-  // 1b. As cenas (o cadeado, a placa de parada, os ícones, os checks da conferência, os fatos) esperam o bloco passar da
-  //     linha de 65% da altura da tela, perto de onde o olho está; antes, o bloco já apareceu, mas a cena não começou.
-  //     No fim da página, o que está na tela entra em foco de uma vez (um bloco baixo nunca passa da linha).
-  // A maquete do destaque do emissor também espera o foco (L6): no celular ela fica abaixo da dobra.
+  // 1b. As cenas e a maquete do topo esperam o bloco passar de 65% da tela; no fim da página, tudo entra em foco (L6).
   var focaveis = aparecem.concat(Array.prototype.slice.call(document.querySelectorAll(".maquete--emissor")));
   if (temObservador && !semMovimento) {
     var focar = function (entradas, obs) {
@@ -57,7 +50,7 @@
     focaveis.forEach(function (elemento) { elemento.classList.add("em-foco"); });
   }
 
-  // 2. Como funciona: o passo no meio da tela acende, e a tela ao lado (em telas largas) troca para a dele.
+  // 2. Como funciona: o passo no meio da tela acende e troca a tela ao lado.
   var passos = Array.prototype.slice.call(document.querySelectorAll(".passo"));
   var telas = Array.prototype.slice.call(document.querySelectorAll(".passos__tela .mini"));
   function ativar(indice) {
@@ -76,14 +69,12 @@
     }
   }
 
-  // 3. Perguntas frequentes: abre e fecha; a altura e o giro do ícone são do CSS. Um endereço com a resposta (#p3) chega
-  //    com a pergunta já aberta e à vista, para quem recebe o link pelo WhatsApp; abrir uma pergunta põe o endereço dela
-  //    na barra, para a equipe copiar e mandar.
+  // 3. Perguntas: o link #p3 chega com a pergunta aberta e à vista; abrir uma põe o endereço dela na barra (L7).
   Array.prototype.forEach.call(document.querySelectorAll(".pergunta__botao"), function (botao) {
     botao.addEventListener("click", function () {
       var aberta = botao.closest(".pergunta").classList.toggle("aberta");
       botao.setAttribute("aria-expanded", aberta ? "true" : "false");
-      if (window.history && history.replaceState) {  // sem mexer no Voltar: troca o endereço, não empilha
+      if (window.history && history.replaceState) {
         history.replaceState(null, "", aberta ? "#" + botao.getAttribute("aria-controls") : location.pathname + location.search);
       }
     });
@@ -94,22 +85,32 @@
     var pergunta = corpo.closest(".pergunta");
     pergunta.classList.add("aberta");
     pergunta.querySelector(".pergunta__botao").setAttribute("aria-expanded", "true");
-    pergunta.scrollIntoView({ block: "start" });  // a pergunta à vista, abaixo do cabeçalho, e não só a resposta
+    pergunta.scrollIntoView({ block: "start" });
   }
   abrirPeloEndereco();
   window.addEventListener("hashchange", abrirPeloEndereco);
-  // ao carregar, o navegador ainda rola até a resposta depois deste script; rola de novo até a pergunta, no fim
+  // o navegador ainda rola até a resposta ao carregar: rola de novo até a pergunta
   window.addEventListener("load", function () { window.requestAnimationFrame(abrirPeloEndereco); });
 
-  // 4. O cabeçalho ganha a linha e a sombra depois que a página rola.
+  // 4. Cabeçalho: linha e sombra ao rolar; no celular, some ao descer e volta ao subir ou pelo "Mostrar menu".
   var cabecalho = document.querySelector(".cabecalho");
   if (cabecalho) {
-    var marcar = function () { cabecalho.classList.toggle("rolou", window.scrollY > 8); };
+    var celular = window.matchMedia("(max-width: 47.99rem) and (min-height: 32.01rem)"), antes = window.scrollY;
+    var marcar = function () {
+      var y = window.scrollY;
+      cabecalho.classList.toggle("rolou", y > 8);
+      if (!celular.matches || y < cabecalho.offsetHeight) { cabecalho.classList.remove("recolhido"); }
+      else if (y > antes + 6) { cabecalho.classList.add("recolhido"); }
+      else if (y < antes - 6) { cabecalho.classList.remove("recolhido"); }
+      antes = y;
+    };
     window.addEventListener("scroll", marcar, { passive: true });
     marcar();
+    var mostrar = cabecalho.querySelector(".cabecalho__mostrar");
+    if (mostrar) { mostrar.addEventListener("click", function () { cabecalho.classList.remove("recolhido"); }); }
   }
 
-  // 5. No celular, a barra do pé só aparece depois que o botão do topo sai da tela: o mesmo convite não aparece duas vezes.
+  // 5. No celular, a barra do pé só aparece depois que o botão do topo sai da tela.
   var topo = document.querySelector(".destaque__acoes .botao"), barra = document.querySelector(".barra-celular");
   if (topo && barra && temObservador) {
     barra.classList.add("recolhida");
