@@ -18,12 +18,17 @@
   --on-destaque: #172333;
   --sombra-suave: 0 1px 2px rgba(38, 45, 56, .04), 0 10px 30px rgba(38, 45, 56, .06);
   --sombra-botao: 0 6px 16px rgba(6, 181, 138, .28);
-  /* a faixa azul-marinho (16/12/2026): uma por página, a da conferência, e o convite final */
+  /* a faixa azul-marinho (16/12/2026): no máximo uma por página, mais o convite final */
   --marinho: #172333;
   --marinho-texto: #ffffff;
   --marinho-suave: #b9c8d8;     /* texto de apoio: 9:1 no marinho */
   --marinho-link: #5fd4bd;      /* link: 9:1 no marinho */
   --sombra-marinho: 0 24px 60px rgba(0, 0, 0, .35);
+  --marinho-cartao: #1f2f43;    /* o cartão sobre o marinho */
+  --marinho-borda: #2e4560;
+  --brilho-verde: rgba(6, 181, 138, .34);   /* o brilho atrás da maquete do topo */
+  --brilho-azul: rgba(7, 117, 180, .26);
+  --sombra-barra: 0 -6px 20px rgba(23, 35, 51, .12);
   /* uma cor por produto (16/12/2026): a Emissão Nacional no petróleo, o DMS no azul */
   --cor-emissao: #0b7383;
   --cor-dms: #0775b4;
@@ -534,31 +539,18 @@ html.js .pergunta.aberta .pergunta__texto { visibility: visible; transition-dela
 }
 
 /* --------------------------------------------------------------- rodada visual de 16/12/2026 */
-/* o topo da inicial: a maquete do emissor num palco, com o contorno do logo se desenhando atrás, uma vez */
+/* o topo da inicial: a maquete do emissor sobre um brilho nas cores da marca; nenhum desenho atrás das telas */
 .destaque { overflow-x: clip; }
 .palco { position: relative; isolation: isolate; }
-.palco::before, .faixa--marinho::before, .chamada::before, .equipe__foto::before {
-  content: ""; position: absolute; z-index: -1; aspect-ratio: 1; pointer-events: none;
-  background: url("imagens/contorno.svg") center / contain no-repeat;
-}
-.palco::before { width: 140%; left: 50%; top: 46%; translate: -42% -50%; opacity: .6; }
-@property --contorno-volta { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
-@keyframes contorno-desenhar { from { --contorno-volta: 0deg; } }
-html.js .palco::before {
-  -webkit-mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
-  mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
-  animation: contorno-desenhar var(--mov-contorno) var(--mov-suave) var(--mov-pausa) both;
-}
+.palco::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side at 35% 40%, var(--brilho-verde), transparent), radial-gradient(closest-side at 70% 65%, var(--brilho-azul), transparent); }
 .destaque__plano { margin-top: 1.5rem; padding-left: 1.6rem; background: no-repeat left .3em / 1rem url("imagens/check.svg"); color: var(--pagina-texto-suave); font-size: .9375rem; animation: assentar var(--mov-entrada) var(--mov-suave) 400ms both; }
 .destaque__plano strong { color: var(--pagina-texto); }
 
-/* a faixa azul-marinho e o convite final: o fundo escuro, o texto claro e o contorno no canto */
-.faixa--marinho, .chamada { position: relative; isolation: isolate; overflow: hidden; border-top: 0; background: var(--marinho); color: var(--marinho-texto); }
-.faixa--marinho .apoio, .faixa--marinho .vitrine__texto p, .chamada .apoio { color: var(--marinho-suave); }
+/* a faixa azul-marinho e o convite final: o fundo escuro e o texto claro */
+.faixa--marinho, .chamada { border-top: 0; background: var(--marinho); color: var(--marinho-texto); }
+.faixa--marinho .apoio, .faixa--marinho .vitrine__texto p, .faixa--marinho .degrau p, .chamada .apoio { color: var(--marinho-suave); }
 .faixa--marinho a:not(.botao), .chamada a:not(.botao) { color: var(--marinho-link); }
 .faixa--marinho .sobretitulo { color: var(--marinho-link); }
-.faixa--marinho::before { width: 40rem; right: -12rem; top: 50%; translate: 0 -50%; opacity: .45; }
-.chamada::before { width: 30rem; right: -9rem; top: 50%; translate: 0 -50%; opacity: .35; }
 .vitrine { display: grid; gap: 2.5rem; align-items: center; }
 .vitrine__texto h2 { margin-bottom: 1.25rem; }
 .vitrine__texto p + p { margin-top: 1rem; }
@@ -567,25 +559,63 @@ html.js .palco::before {
 .vitrine .conferencia__figura figcaption { color: var(--marinho-suave); }
 @media (min-width: 60rem) { .vitrine { grid-template-columns: .9fr 1.1fr; gap: 4.5rem; } }
 
+/* o contorno do O², inteiro, no convite final de cada página: se desenha uma vez, quando chega perto do meio da tela */
+.chamada__grade { display: grid; gap: 2.5rem; align-items: center; }
+.chamada__marca { width: min(15rem, 60vw); aspect-ratio: 1; background: url("imagens/contorno.svg") center / contain no-repeat; }
+@property --contorno-volta { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+@keyframes contorno-desenhar { from { --contorno-volta: 0deg; } to { --contorno-volta: 360deg; } }
+html.js .chamada__marca {
+  -webkit-mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
+  mask: conic-gradient(from 254deg at 50.4% 48.7%, black var(--contorno-volta), transparent 0);
+}
+html.js .chamada__marca:not(.em-foco) { --contorno-volta: 0deg; }
+html.js .chamada__marca.em-foco { animation: contorno-desenhar var(--mov-contorno) var(--mov-suave) both; }
+@media (min-width: 48rem) { .chamada__grade { grid-template-columns: 1fr auto; gap: 4rem; } .chamada__marca { width: 17rem; } }
+
 /* os cartões dos produtos: cada um na sua cor, na borda de cima e no link */
 .produtos > :nth-child(1) { --cor-produto: var(--cor-emissao); }
 .produtos > :nth-child(2) { --cor-produto: var(--cor-dms); }
 .cartao-produto { border-top: 4px solid var(--cor-produto, var(--marca)); }
 .cartao-produto .link-seta { color: var(--cor-produto, var(--marca-texto)); }
 
+/* antes e depois: o mesmo trabalho, sem e com a Oxygênio */
+.comparacao { display: grid; gap: 1.25rem; }
+.comparacao__lado { padding: 1.75rem; border: 1px solid var(--pagina-linha); border-radius: var(--raio); background: var(--pagina-superficie); }
+.comparacao__lado h3 { margin-bottom: 1rem; }
+.comparacao__lado ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.comparacao__lado li { position: relative; padding-left: 1.75rem; }
+.comparacao__lado--sem { color: var(--pagina-texto-suave); }
+.comparacao__lado--sem li::before { content: ""; position: absolute; left: .2rem; top: .7em; width: .75rem; height: 2px; border-radius: 2px; background: currentColor; }
+.comparacao__lado--com { border-color: var(--marca); box-shadow: 0 0 0 1px var(--marca), var(--sombra-suave); }
+.comparacao__lado--com li { background: no-repeat left .2em / 1.1rem url("imagens/check.svg"); }
+@media (min-width: 48rem) { .comparacao { grid-template-columns: 1fr 1fr; } }
+
+/* como começar: três degraus numerados e o botão logo abaixo */
+.degraus { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; counter-reset: degrau; }
+.degrau { counter-increment: degrau; padding: 1.5rem; border-radius: var(--raio); background: var(--pagina-superficie); border: 1px solid var(--pagina-linha); }
+.degrau::before { content: counter(degrau); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--marca-texto); color: var(--pagina-superficie); font-weight: 700; font-size: 1.125rem; }
+.degrau h3 { margin-bottom: .5rem; }
+.faixa--marinho .degrau { border-color: var(--marinho-borda); background: var(--marinho-cartao); }
+.faixa--marinho .degrau::before { background: var(--marinho-link); color: var(--marinho); }
+.degraus__acao { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .degraus { grid-template-columns: repeat(3, 1fr); } }
+
 /* quem faz: o lugar da foto da equipe; enquanto ela não vem, o painel da marca */
 .equipe { display: grid; gap: 2rem; align-items: center; }
-.equipe__foto { position: relative; isolation: isolate; display: grid; place-items: center; gap: .75rem; margin: 0; aspect-ratio: 4 / 5; max-width: 22rem; border-radius: var(--raio); overflow: hidden; background: var(--marinho); color: var(--marinho-suave); font-size: .9375rem; text-align: center; }
-.equipe__foto::before { width: 150%; left: 50%; top: 55%; translate: -50% -50%; opacity: .5; }
+.equipe__foto { display: grid; place-items: center; gap: .75rem; margin: 0; aspect-ratio: 4 / 5; max-width: 22rem; border-radius: var(--raio); overflow: hidden; background: var(--marinho); color: var(--marinho-suave); font-size: .9375rem; text-align: center; }
 .equipe__foto > img:not(.equipe__marca) { width: 100%; height: 100%; object-fit: cover; }  /* a foto, quando vier */
 .equipe__marca { width: 5.5rem; height: 5.5rem; align-self: end; border-radius: 22px; }
 .equipe__foto figcaption { align-self: start; }
 .equipe h2 { margin-bottom: 1.25rem; }
 .equipe .link-seta { margin-top: 1.75rem; }
 @media (min-width: 48rem) { .equipe { grid-template-columns: minmax(0, 20rem) 1fr; gap: 4rem; } }
+
+/* no celular, o convite fica preso no pé da tela enquanto a pessoa rola a página */
+.barra-celular { display: none; }
 @media (max-width: 47.99rem) {
-  .palco::before { opacity: .35; }
-  .faixa--marinho::before, .chamada::before { width: 22rem; right: -10rem; top: 0; translate: 0 -25%; }
+  body { padding-bottom: 4.75rem; }
+  .barra-celular { display: block; position: fixed; inset: auto 0 0; z-index: 20; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--pagina-linha); background: var(--pagina-superficie); box-shadow: var(--sombra-barra); }
+  .barra-celular .botao { display: flex; justify-content: center; width: 100%; }
 }
 
 /* --------------------------------------------------------------- impressão: tudo à vista, nada preso, nada repetido (U-04) */
@@ -610,5 +640,7 @@ html.js .palco::before {
   .botao, .botao.discreto { box-shadow: none; }
   .faixa--marinho, .chamada { background: none; color: inherit; }
   .faixa--marinho .apoio, .faixa--marinho .vitrine__texto p, .chamada .apoio, .faixa--marinho a:not(.botao), .chamada a:not(.botao) { color: inherit; }
-  .palco::before, .faixa--marinho::before, .chamada::before { content: none; }
+  .palco::before, .barra-celular { display: none; }
+  body { padding-bottom: 0; }
+  html.js .chamada__marca { -webkit-mask: none; mask: none; }
 }
